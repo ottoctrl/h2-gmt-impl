@@ -1,0 +1,16 @@
+.h2-env/
+portable/*.tar.gz
+__pycache__/
+*.pyc
+logs/
+MUJOCO_LOG.TXT
+build/
+*.pt
+*.onnx
+*.npz
+*.rgmt
+*.pkl
+/experiments/h2_gmt_v1/trajectories/
+/rl_training/mjlab/assets/
+/rl_training/mjlab/src/assets/robots/unitree_h2/calibration/h2_sonic_serial_transmission.json
+!deploy/**/*.onnx

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -eu
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root"
+exec scripts/h2-python deploy/h2_tcn_v23_80000/sim2sim.py \
+  --onnx deploy/h2_matched29_fast_recovery_v2_276500/policy.onnx \
+  --model deploy/model31/scene_h2_31_exact.xml \
+  --motion experiments/h2_gmt_v1/trajectories/h2_gmt_contact_adapt_seed42_v1.validation.npz "$@"

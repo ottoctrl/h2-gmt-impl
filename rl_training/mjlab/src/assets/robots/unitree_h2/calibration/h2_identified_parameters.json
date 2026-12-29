@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "artifact_id": "unitree_h2_joint_space_identification_20261016",
+  "created_at": "2026-10-16",
+  "purpose": "Nominal simulation parameters for H2 policy training; not a runtime controller configuration.",
+  "base_model": {
+    "source": "unitree_mujoco/unitree_robots/h2/h2_mujoco.xml",
+    "sha256": "2ac63ffc436fd4a368a448acacfd4f0915e7f986596b254fa681b6a95b69c47f"
+  },
+  "identification_control_period_s": 0.0025,
+  "direct_joint_groups": {
+    "ankles": {
+      "joint_order": [
+        "left_ankle_roll_joint",
+        "left_ankle_pitch_joint",
+        "right_ankle_roll_joint",
+        "right_ankle_pitch_joint"
+      ],
+      "armature_kg_m2": [
+        0.001007722457870841,
+        0.024572378024458885,
+        0.0010327919153496623,
+        0.04133746027946472
+      ],
+      "passive_damping_nm_s_per_rad": [
+        1.3736058473587036,
+        0.015199542045593262,
+        0.01733100414276123,
+        0.07270681858062744
+      ],
+      "symmetric_coulomb_friction_nm": [
+        1.843888282775879,
+        2.582627773284912,
+        0.7003262042999268,
+        0.945319652557373
+      ],
+      "delay_applied_samples": 0,
+      "controller": {
+        "kp": [40.0, 40.0, 40.0, 40.0],
+        "kd": [2.0, 2.0, 2.0, 2.0],
+        "effort_limit_nm": [19.0, 66.88, 19.0, 66.88]
+      }
+    },
+    "left_leg": {
+      "joint_order": [
+        "left_hip_pitch_joint",
+        "left_hip_roll_joint",
+        "left_hip_yaw_joint",
+        "left_knee_joint"
+      ],
+      "armature_kg_m2": [
+        0.1999901831150055,
+        0.19868691265583038,
+        0.140362948179245,
+        0.19993488490581512
+      ],
+      "passive_damping_nm_s_per_rad": [
+        0.7432624697685242,
+        1.8235182762145996,
+        0.8175951242446899,
+        0.5657920241355896
+      ],
+      "symmetric_coulomb_friction_nm": [
+        3.068152904510498,
+        3.350175619125366,
+        2.4664502143859863,
+        4.049429416656494
+      ],
+      "delay_applied_samples": 0,
+      "controller": {
+        "kp": [200.0, 200.0, 200.0, 200.0],
+        "kd": [4.0, 4.0, 4.0, 4.0],
+        "effort_limit_nm": [360.0, 360.0, 360.0, 360.0]
+      }
+    },
+    "right_leg": {
+      "joint_order": [
+        "right_hip_pitch_joint",
+        "right_hip_roll_joint",
+        "right_hip_yaw_joint",
+        "right_knee_joint"
+      ],
+      "armature_kg_m2": [
+        0.1998964250087738,
+        0.19906479120254517,
+        0.14914168417453766,
+        0.19943754374980927
+      ],
+      "passive_damping_nm_s_per_rad": [
+        1.8572258949279785,
+        0.49129724502563477,
+        0.7606375217437744,
+        0.6364613771438599
+      ],
+      "symmetric_coulomb_friction_nm": [
+        1.4650583267211914,
+        2.9492568969726562,
+        2.886357307434082,
+        4.101729869842529
+      ],
+      "delay_applied_samples": 0,
+      "controller": {
+        "kp": [200.0, 200.0, 200.0, 200.0],
+        "kd": [4.0, 4.0, 4.0, 4.0],
+        "effort_limit_nm": [360.0, 360.0, 360.0, 360.0]
+      }
+    }
+  },
+  "waist_w1": {
+    "joint_order": [
+      "waist_yaw_joint",
+      "waist_roll_joint",
+      "waist_pitch_joint"
+    ],
+    "armature_kg_m2": [
+      0.0015259210485965014,
+      0.299736350774765,
+      0.29364296793937683
+    ],
+    "coupled_damping_matrix_nm_s_per_rad": [
+      [0.004604421410114257, -0.04950035560698396, 0.13126176618767715],
+      [-0.04950035560698396, 9.589631136331345, -0.006208875503205036],
+      [0.13126176618767715, -0.006208875503205036, 4.186180013869827]
+    ],
+    "coulomb_positive_nm": [
+      0.03375530242919922,
+      0.05849599838256836,
+      1.5517759323120117
+    ],
+    "coulomb_negative_nm": [
+      0.21804332733154297,
+      3.608672618865967,
+      10.674530029296875
+    ],
+    "stribeck_extra_nm": [
+      19.97429847717285,
+      3.419487476348877,
+      0.02232074737548828
+    ],
+    "stribeck_velocity_rad_per_s": 0.13763123750686646,
+    "friction_smoothing_velocity_rad_per_s": 0.01,
+    "delay_applied_samples": 0,
+    "controller": {
+      "kp": [300.0, 300.0, 300.0],
+      "kd": [5.0, 5.0, 5.0],
+      "effort_limit_nm": [120.0, 180.0, 180.0]
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": "h2_estimator_v1",
+  "sample_rate_hz": 200.0,
+  "sample_dt_s": 0.005,
+  "history_duration_s": 0.5,
+  "history_length": 100,
+  "joint_count": 29,
+  "joint_names": [
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_roll_joint",
+    "left_ankle_pitch_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_roll_joint",
+    "right_ankle_pitch_joint",
+    "waist_yaw_joint",
+    "waist_roll_joint",
+    "waist_pitch_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_yaw_joint"
+  ],
+  "input": {
+    "full_frame_dim": 126,
+    "no_torque_frame_dim": 97,
+    "layout": "time_major_oldest_to_newest",
+    "terms": [
+      {"name": "imu_accelerometer", "dim": 3, "unit": "m/s^2", "frame": "imu_body", "source": "deployable_sensor"},
+      {"name": "imu_gyroscope", "dim": 3, "unit": "rad/s", "frame": "imu_body", "source": "deployable_sensor"},
+      {"name": "projected_gravity", "dim": 3, "unit": "unitless", "frame": "pelvis_body", "source": "deployable_imu_orientation"},
+      {"name": "joint_position_offset", "dim": 29, "unit": "rad", "source": "deployable_sensor"},
+      {"name": "filtered_joint_velocity", "dim": 29, "unit": "rad/s", "source": "deployable_sensor"},
+      {"name": "joint_torque_estimate", "dim": 29, "unit": "N*m", "source": "deployable_sensor", "ablation": "remove_entire_term"},
+      {"name": "previous_action", "dim": 29, "unit": "unitless", "source": "deployed_policy"},
+      {"name": "sample_dt", "dim": 1, "unit": "s", "source": "timestamp_difference"}
+    ],
+    "forbidden_sources": [
+      "reference_motion",
+      "reference_root_velocity",
+      "mujoco_freejoint_state",
+      "mujoco_root_velocity",
+      "mujoco_contact",
+      "mujoco_contact_force",
+      "inekf_state"
+    ]
+  },
+  "target": {
+    "size": 7,
+    "terms": [
+      {"name": "root_linear_velocity_body", "dim": 3, "unit": "m/s", "frame": "pelvis_body", "point": "pelvis_root_link_origin"},
+      {"name": "foot_contact", "dim": 2, "unit": "boolean_float", "order": ["left", "right"]},
+      {"name": "foot_slip", "dim": 2, "unit": "boolean_float", "order": ["left", "right"]}
+    ],
+    "contact_label": {
+      "normal_force_threshold_n": 5.0,
+      "requires_foot_ground_pair": true
+    },
+    "slip_label": {
+      "tangential_speed_threshold_mps": 0.05,
+      "requires_contact_label": true
+    }
+  },
+  "output": {
+    "size": 10,
+    "terms": [
+      {"name": "root_linear_velocity_body", "dim": 3, "unit": "m/s"},
+      {"name": "root_linear_velocity_log_sigma", "dim": 3, "unit": "log(m/s)"},
+      {"name": "foot_contact_logits", "dim": 2, "unit": "logit", "order": ["left", "right"]},
+      {"name": "foot_slip_logits", "dim": 2, "unit": "logit", "order": ["left", "right"]}
+    ]
+  },
+  "root_velocity_contract": {
+    "orientation_quaternion": "world_from_pelvis_wxyz",
+    "world_velocity_point": "pelvis_root_link_origin",
+    "transform": "v_B = R_WB^T * v_W",
+    "not_center_of_mass": true,
+    "not_imu_origin": true
+  },
+  "reset_contract": {
+    "reasons": [
+      "episode_reset",
+      "source_timestamp_non_monotonic",
+      "source_gap_over_0.02_s",
+      "non_finite_input"
+    ],
+    "history_initialization": "repeat_first_valid_frame",
+    "warmup_valid_after_samples": 100
+  },
+  "normalization": "fixed_training_statistics_embedded_in_onnx_metadata"
+}

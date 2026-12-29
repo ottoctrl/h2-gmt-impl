@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -eu
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root/rl_training/mjlab"
+exec "$root/scripts/h2-python" scripts/train.py Unitree-H2-GMT-Matched29-Fast-Recovery-V2 \
+ --agent.experiment-name=h2_gmt_matched29_fast_recovery_v2 --agent.seed=42 \
+ --agent.logger=tensorboard --agent.upload-model=False "$@"

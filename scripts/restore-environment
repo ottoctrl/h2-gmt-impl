@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")/.."
+sha256sum -c --quiet local-assets.sha256
+mkdir .h2-env
+tar -xzf portable/linux-x86_64.tar.gz -C .h2-env
+PYTHONNOUSERSITE=1 PYTHONPATH= .h2-env/bin/python .h2-env/bin/conda-unpack
+scripts/h2-python -c 'import mujoco,onnxruntime,torch; print(mujoco.__version__,onnxruntime.__version__,torch.__version__)'

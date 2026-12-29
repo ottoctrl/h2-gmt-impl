@@ -1,0 +1,181 @@
+{
+  "schema_version": "h2_real_obs_31_v1",
+  "actor_observation_size": 1228,
+  "control_dt_s": 0.02,
+  "joint_count": 31,
+  "current_terms": [
+    {
+      "name": "base_ang_vel",
+      "dim": 3,
+      "unit": "rad/s",
+      "frame": "body"
+    },
+    {
+      "name": "projected_gravity",
+      "dim": 3,
+      "unit": "unitless",
+      "frame": "body"
+    },
+    {
+      "name": "joint_pos",
+      "dim": 31,
+      "unit": "rad",
+      "encoding": "offset_from_default_joint_pos"
+    },
+    {
+      "name": "joint_vel",
+      "dim": 31,
+      "unit": "rad/s",
+      "encoding": "first_order_low_pass"
+    },
+    {
+      "name": "actions",
+      "dim": 31,
+      "unit": "unitless",
+      "encoding": "previous_policy_action"
+    },
+    {
+      "name": "reference",
+      "dim": 133,
+      "unit": "mixed",
+      "source": "reference_buffer"
+    },
+    {
+      "name": "inekf_aux",
+      "dim": 6,
+      "unit": "mixed",
+      "source": "optional_estimator"
+    }
+  ],
+  "history": {
+    "length": 10,
+    "layout": "term_major_oldest_to_newest",
+    "initialization": "repeat_first_valid_frame",
+    "terms": [
+      {
+        "name": "base_ang_vel",
+        "dim": 3
+      },
+      {
+        "name": "projected_gravity",
+        "dim": 3
+      },
+      {
+        "name": "joint_pos",
+        "dim": 31
+      },
+      {
+        "name": "joint_vel",
+        "dim": 31
+      },
+      {
+        "name": "actions",
+        "dim": 31
+      }
+    ]
+  },
+  "reference": {
+    "future_frames": [
+      5,
+      10,
+      20
+    ],
+    "future_horizons_s": [
+      0.1,
+      0.2,
+      0.4
+    ],
+    "terms": [
+      {
+        "name": "joint_position_offsets_current_then_future",
+        "dim": 124,
+        "unit": "rad"
+      },
+      {
+        "name": "root_linear_velocity_body_xy",
+        "dim": 2,
+        "unit": "m/s"
+      },
+      {
+        "name": "root_angular_velocity_body",
+        "dim": 3,
+        "unit": "rad/s"
+      },
+      {
+        "name": "root_vertical_velocity_world_z",
+        "dim": 1,
+        "unit": "m/s"
+      },
+      {
+        "name": "projected_gravity_body_xy",
+        "dim": 2,
+        "unit": "unitless"
+      },
+      {
+        "name": "root_height_delta_from_motion_start",
+        "dim": 1,
+        "unit": "m"
+      }
+    ]
+  },
+  "joint_velocity_filter": {
+    "type": "first_order_low_pass_exact",
+    "cutoff_hz": 30.0,
+    "sample_rate_hz": 50.0,
+    "initialization": "first_valid_sample"
+  },
+  "auxiliary": {
+    "terms": [
+      {
+        "name": "inekf_linear_velocity_body",
+        "dim": 3,
+        "unit": "m/s"
+      },
+      {
+        "name": "relative_yaw_tracking_error_sin_cos",
+        "dim": 2,
+        "unit": "unitless"
+      },
+      {
+        "name": "estimator_valid",
+        "dim": 1,
+        "unit": "boolean_float"
+      }
+    ],
+    "invalid_value": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "included_in_history": false
+  },
+  "critic": {
+    "deployment": false,
+    "contract": "asymmetric_full_simulator_truth",
+    "root_state": "root_position_relative_to_environment,root_quaternion_world,root_linear_velocity_world,root_angular_velocity_body",
+    "retained_privileged_sources": [
+      "base_state",
+      "foot_height",
+      "foot_air_time",
+      "foot_contact",
+      "foot_contact_force",
+      "world_tracking_errors",
+      "reference_contact"
+    ]
+  },
+  "normalization": "running_mean_std_embedded_in_onnx",
+  "forbidden_actor_sources": [
+    "actual_foot_contact",
+    "reference_foot_contact",
+    "contact_force",
+    "contact_confidence",
+    "world_root_position",
+    "world_xy_tracking_error",
+    "absolute_root_height",
+    "absolute_yaw",
+    "mujoco_truth_base_velocity"
+  ]
+}

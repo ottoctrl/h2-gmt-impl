@@ -1,0 +1,21 @@
+{
+  "schema_version": "h2_estimator_v2",
+  "base_schema_version": "h2_estimator_v1",
+  "reference_schema_version": "h2_real_obs_v1",
+  "sample_rate_hz": 200.0,
+  "history_length": 100,
+  "input": {
+    "layout": "time_major_base_frame_then_reference",
+    "base_frame_key": "frame",
+    "reference_key": "reference",
+    "base_frame_dim": 126,
+    "base_no_torque_frame_dim": 97,
+    "reference_dim": 125,
+    "full_frame_dim": 251,
+    "no_torque_frame_dim": 222,
+    "reference_source": "gmt_real_obs_reference_at_capture_substep",
+    "reference_timing": "latest_50_hz_tracking_command_held_during_200_hz_substeps"
+  },
+  "target_size": 7,
+  "output_size": 10
+}

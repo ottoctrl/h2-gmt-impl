@@ -1,0 +1,60 @@
+<mujoco model="h2_tcn_80000_sim2sim">
+  <include file="h2.xml"/>
+
+  <option timestep="0.005" integrator="implicitfast" impratio="1"
+          cone="pyramidal" jacobian="auto" solver="Newton"
+          iterations="10" tolerance="1e-8" ls_iterations="20"
+          ls_tolerance="0.01" ccd_iterations="500" gravity="0 0 -9.81">
+    <flag multiccd="disable"/>
+  </option>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
+  </visual>
+
+  <asset>
+    <texture name="groundplane" type="2d" builtin="checker" mark="edge"
+             rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" markrgb="0.8 0.8 0.8"
+             width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true"
+              texrepeat="4 4" reflectance="0.2"/>
+  </asset>
+
+  <worldbody>
+    <light name="sun" mode="fixed" directional="true" castshadow="true"
+           pos="0 0 1.5" dir="0 0 -1"/>
+    <geom name="floor" type="plane" size="0 0 0.01" material="groundplane"/>
+  </worldbody>
+
+  <actuator>
+    <position name="left_hip_pitch_joint" joint="left_hip_pitch_joint" kp="200" kv="4" ctrllimited="false" forcelimited="true" forcerange="-360 360"/>
+    <position name="left_hip_roll_joint" joint="left_hip_roll_joint" kp="200" kv="4" ctrllimited="false" forcelimited="true" forcerange="-360 360"/>
+    <position name="left_hip_yaw_joint" joint="left_hip_yaw_joint" kp="200" kv="4" ctrllimited="false" forcelimited="true" forcerange="-360 360"/>
+    <position name="left_knee_joint" joint="left_knee_joint" kp="200" kv="4" ctrllimited="false" forcelimited="true" forcerange="-360 360"/>
+    <position name="left_ankle_roll_joint" joint="left_ankle_roll_joint" kp="40" kv="2" ctrllimited="false" forcelimited="true" forcerange="-19 19"/>
+    <position name="left_ankle_pitch_joint" joint="left_ankle_pitch_joint" kp="40" kv="2" ctrllimited="false" forcelimited="true" forcerange="-66 66"/>
+    <position name="right_hip_pitch_joint" joint="right_hip_pitch_joint" kp="200" kv="4" ctrllimited="false" forcelimited="true" forcerange="-360 360"/>
+    <position name="right_hip_roll_joint" joint="right_hip_roll_joint" kp="200" kv="4" ctrllimited="false" forcelimited="true" forcerange="-360 360"/>
+    <position name="right_hip_yaw_joint" joint="right_hip_yaw_joint" kp="200" kv="4" ctrllimited="false" forcelimited="true" forcerange="-360 360"/>
+    <position name="right_knee_joint" joint="right_knee_joint" kp="200" kv="4" ctrllimited="false" forcelimited="true" forcerange="-360 360"/>
+    <position name="right_ankle_roll_joint" joint="right_ankle_roll_joint" kp="40" kv="2" ctrllimited="false" forcelimited="true" forcerange="-19 19"/>
+    <position name="right_ankle_pitch_joint" joint="right_ankle_pitch_joint" kp="40" kv="2" ctrllimited="false" forcelimited="true" forcerange="-66 66"/>
+    <position name="waist_yaw_joint" joint="waist_yaw_joint" kp="150" kv="3" ctrllimited="false" forcelimited="true" forcerange="-120 120"/>
+    <position name="waist_roll_joint" joint="waist_roll_joint" kp="150" kv="3" ctrllimited="false" forcelimited="true" forcerange="-120 120"/>
+    <position name="waist_pitch_joint" joint="waist_pitch_joint" kp="150" kv="3" ctrllimited="false" forcelimited="true" forcerange="-120 120"/>
+    <position name="left_shoulder_pitch_joint" joint="left_shoulder_pitch_joint" kp="40" kv="2" ctrllimited="false" forcelimited="true" forcerange="-54 54"/>
+    <position name="left_shoulder_roll_joint" joint="left_shoulder_roll_joint" kp="40" kv="2" ctrllimited="false" forcelimited="true" forcerange="-54 54"/>
+    <position name="left_shoulder_yaw_joint" joint="left_shoulder_yaw_joint" kp="40" kv="2" ctrllimited="false" forcelimited="true" forcerange="-54 54"/>
+    <position name="left_elbow_joint" joint="left_elbow_joint" kp="40" kv="2" ctrllimited="false" forcelimited="true" forcerange="-54 54"/>
+    <position name="left_wrist_roll_joint" joint="left_wrist_roll_joint" kp="40" kv="2" ctrllimited="false" forcelimited="true" forcerange="-54 54"/>
+    <position name="left_wrist_pitch_joint" joint="left_wrist_pitch_joint" kp="20" kv="1" ctrllimited="false" forcelimited="true" forcerange="-25 25"/>
+    <position name="left_wrist_yaw_joint" joint="left_wrist_yaw_joint" kp="20" kv="1" ctrllimited="false" forcelimited="true" forcerange="-25 25"/>
+    <position name="right_shoulder_pitch_joint" joint="right_shoulder_pitch_joint" kp="40" kv="2" ctrllimited="false" forcelimited="true" forcerange="-54 54"/>
+    <position name="right_shoulder_roll_joint" joint="right_shoulder_roll_joint" kp="40" kv="2" ctrllimited="false" forcelimited="true" forcerange="-54 54"/>
+    <position name="right_shoulder_yaw_joint" joint="right_shoulder_yaw_joint" kp="40" kv="2" ctrllimited="false" forcelimited="true" forcerange="-54 54"/>
+    <position name="right_elbow_joint" joint="right_elbow_joint" kp="40" kv="2" ctrllimited="false" forcelimited="true" forcerange="-54 54"/>
+    <position name="right_wrist_roll_joint" joint="right_wrist_roll_joint" kp="40" kv="2" ctrllimited="false" forcelimited="true" forcerange="-54 54"/>
+    <position name="right_wrist_pitch_joint" joint="right_wrist_pitch_joint" kp="20" kv="1" ctrllimited="false" forcelimited="true" forcerange="-25 25"/>
+    <position name="right_wrist_yaw_joint" joint="right_wrist_yaw_joint" kp="20" kv="1" ctrllimited="false" forcelimited="true" forcerange="-25 25"/>
+  </actuator>
+</mujoco>

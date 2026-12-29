@@ -1,0 +1,126 @@
+{
+  "schema_version": "h2_real_obs_aux_noise_v1",
+  "source": "<WORKSPACE>/wbc_fsm/validation/h2_inekf_contact_clear_20260911",
+  "control_dt_s": 0.02,
+  "velocity_noise_std_mps": [
+    0.14439433251918055,
+    0.12927182890994315,
+    0.09259761778494881
+  ],
+  "velocity_bias_max_mps": [
+    0.2259364567009015,
+    0.10768026754988061,
+    0.06113476989237477
+  ],
+  "yaw_noise_std_rad": 0.05487559459478047,
+  "yaw_bias_max_rad": 0.06748347452890188,
+  "correlation_time_s": 0.15325617286379056,
+  "delay_frames": [
+    0,
+    0
+  ],
+  "whole_episode_dropout_probability": 0.0,
+  "segment_dropout_probability": 0.25,
+  "segment_dropout_frames": [
+    13,
+    13
+  ],
+  "invalid_value": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+  ],
+  "severe_velocity_error_threshold_mps": 1.0,
+  "evidence": [
+    {
+      "case": "normal_walk",
+      "policy_log": "<WORKSPACE>/wbc_fsm/mocap_policy_logs/1789088347413/amp_obs_action.csv",
+      "frame_count_before_fall": 193,
+      "velocity_error_norm_p95_mps": 0.0995523765146201,
+      "yaw_error_abs_p95_rad": 0.04951173837599012,
+      "velocity_bias_mps": [
+        0.008923856748335401,
+        -0.004954374096730102,
+        0.008942165758319515
+      ],
+      "yaw_bias_rad": 0.030736785540628295,
+      "lag_one_correlation": [
+        0.5769333642161294,
+        0.6804564997335906,
+        0.3799273726397485
+      ],
+      "best_delay_frames": 0,
+      "severe_segment_lengths": []
+    },
+    {
+      "case": "high_punchkick_final_baseline",
+      "policy_log": "<WORKSPACE>/wbc_fsm/mocap_policy_logs/1789090797934/amp_obs_action.csv",
+      "frame_count_before_fall": 374,
+      "velocity_error_norm_p95_mps": 0.1317009351156175,
+      "yaw_error_abs_p95_rad": 0.11607192001535695,
+      "velocity_bias_mps": [
+        0.004365634961781059,
+        0.02631241438810361,
+        0.006222291660316342
+      ],
+      "yaw_bias_rad": -0.06748347452890188,
+      "lag_one_correlation": [
+        0.7815580522945315,
+        0.9583120647448166,
+        0.7526544329249457
+      ],
+      "best_delay_frames": 0,
+      "severe_segment_lengths": []
+    },
+    {
+      "case": "normal_walk_torque_contact",
+      "policy_log": "<WORKSPACE>/wbc_fsm/mocap_policy_logs/1789090345534/amp_obs_action.csv",
+      "frame_count_before_fall": 193,
+      "velocity_error_norm_p95_mps": 0.4905954597806673,
+      "yaw_error_abs_p95_rad": 0.0445199315094954,
+      "velocity_bias_mps": [
+        -0.019343927563549496,
+        -0.06058927645465053,
+        0.059780458664985325
+      ],
+      "yaw_bias_rad": 0.01752218263327693,
+      "lag_one_correlation": [
+        0.9737541382604649,
+        0.9811544043623197,
+        0.886916495602068
+      ],
+      "best_delay_frames": 0,
+      "severe_segment_lengths": []
+    },
+    {
+      "case": "high_punchkick_torque_contact",
+      "policy_log": "<WORKSPACE>/wbc_fsm/mocap_policy_logs/1789090412970/amp_obs_action.csv",
+      "frame_count_before_fall": 253,
+      "velocity_error_norm_p95_mps": 1.0014022888011067,
+      "yaw_error_abs_p95_rad": 0.2347461069058612,
+      "velocity_bias_mps": [
+        -0.2259364567009015,
+        0.10768026754988061,
+        0.06113476989237477
+      ],
+      "yaw_bias_rad": -0.06077980113800255,
+      "lag_one_correlation": [
+        0.973995049226896,
+        0.9940619770190663,
+        0.9936994000405069
+      ],
+      "best_delay_frames": 0,
+      "severe_segment_lengths": [
+        13
+      ]
+    }
+  ],
+  "limitations": [
+    "Calibration uses four existing sim2sim replays, not hardware logs.",
+    "Yaw truth is reconstructed by integrating the logged reference yaw rate.",
+    "No full estimator outage occurred, so whole-episode dropout remains zero."
+  ]
+}

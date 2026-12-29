@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+export PYTHONNOUSERSITE=1 PYTHONPATH="$root/rl_training/mjlab:$root/portable/mjlab_core"
+export MUJOCO_GL=egl
+export PATH="$root/.h2-env/bin:$PATH"
+exec "$root/.h2-env/bin/python" "$@"

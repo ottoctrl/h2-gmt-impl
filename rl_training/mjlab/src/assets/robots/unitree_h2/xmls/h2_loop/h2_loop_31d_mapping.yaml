@@ -1,0 +1,185 @@
+schema_version: 1
+purpose: h2-gmt-impl H2 closed-loop plant with a 31-dimensional logical policy interface
+
+interface:
+  joint_count: 31
+  action_dim: 31
+  head_is_policy_controlled: true
+  logical_joint_names:
+    - left_hip_pitch_joint
+    - left_hip_roll_joint
+    - left_hip_yaw_joint
+    - left_knee_joint
+    - left_ankle_roll_joint
+    - left_ankle_pitch_joint
+    - right_hip_pitch_joint
+    - right_hip_roll_joint
+    - right_hip_yaw_joint
+    - right_knee_joint
+    - right_ankle_roll_joint
+    - right_ankle_pitch_joint
+    - waist_yaw_joint
+    - waist_roll_joint
+    - waist_pitch_joint
+    - head_pitch_joint
+    - head_yaw_joint
+    - left_shoulder_pitch_joint
+    - left_shoulder_roll_joint
+    - left_shoulder_yaw_joint
+    - left_elbow_joint
+    - left_wrist_roll_joint
+    - left_wrist_pitch_joint
+    - left_wrist_yaw_joint
+    - right_shoulder_pitch_joint
+    - right_shoulder_roll_joint
+    - right_shoulder_yaw_joint
+    - right_elbow_joint
+    - right_wrist_roll_joint
+    - right_wrist_pitch_joint
+    - right_wrist_yaw_joint
+
+# Motor joints arranged at the corresponding logical-interface position. This is
+# not the physical order of <actuator> elements in H2_loop.xml.
+motor_joint_names_aligned_to_logical:
+  - left_hip_pitch_joint
+  - left_hip_roll_joint
+  - left_hip_yaw_joint
+  - left_knee_motor_joint
+  - left_ankle_roll_joint
+  - left_ankle_A_joint
+  - right_hip_pitch_joint
+  - right_hip_roll_joint
+  - right_hip_yaw_joint
+  - right_knee_motor_joint
+  - right_ankle_roll_joint
+  - right_ankle_A_joint
+  - waist_yaw_joint
+  - torso_constraint_R_joint
+  - torso_constraint_L_joint
+  - head_pitch_joint
+  - head_yaw_joint
+  - left_shoulder_pitch_joint
+  - left_shoulder_roll_joint
+  - left_shoulder_yaw_joint
+  - left_elbow_joint
+  - left_wrist_roll_joint
+  - left_wrist_pitch_joint
+  - left_wrist_yaw_joint
+  - right_shoulder_pitch_joint
+  - right_shoulder_roll_joint
+  - right_shoulder_yaw_joint
+  - right_elbow_joint
+  - right_wrist_roll_joint
+  - right_wrist_pitch_joint
+  - right_wrist_yaw_joint
+
+# Exact XML actuator order. Controls must be scattered by resolved actuator ID;
+# code must not assume the aligned list above is the XML ctrl order.
+xml_actuator_order:
+  - left_hip_pitch_joint
+  - left_hip_roll_joint
+  - left_hip_yaw_joint
+  - left_ankle_roll_joint
+  - left_ankle_A_joint
+  - left_knee_motor_joint
+  - right_hip_pitch_joint
+  - right_hip_roll_joint
+  - right_hip_yaw_joint
+  - right_ankle_roll_joint
+  - right_ankle_A_joint
+  - right_knee_motor_joint
+  - waist_yaw_joint
+  - head_pitch_joint
+  - head_yaw_joint
+  - left_shoulder_pitch_joint
+  - left_shoulder_roll_joint
+  - left_shoulder_yaw_joint
+  - left_elbow_joint
+  - left_wrist_roll_joint
+  - left_wrist_pitch_joint
+  - left_wrist_yaw_joint
+  - right_shoulder_pitch_joint
+  - right_shoulder_roll_joint
+  - right_shoulder_yaw_joint
+  - right_elbow_joint
+  - right_wrist_roll_joint
+  - right_wrist_pitch_joint
+  - right_wrist_yaw_joint
+  - torso_constraint_R_joint
+  - torso_constraint_L_joint
+
+closed_loop_groups:
+  - name: left_ankle_loop
+    output_joints: [left_ankle_roll_joint, left_ankle_pitch_joint]
+    motor_joints: [left_ankle_roll_joint, left_ankle_A_joint]
+    auxiliary_joints: [left_ankle_loop_rod_joint]
+    equalities: [left_ankle_connect]
+
+  - name: right_ankle_loop
+    output_joints: [right_ankle_roll_joint, right_ankle_pitch_joint]
+    motor_joints: [right_ankle_roll_joint, right_ankle_A_joint]
+    auxiliary_joints: [right_ankle_loop_rod_joint]
+    equalities: [right_ankle_connect]
+
+  - name: left_knee_loop
+    output_joints: [left_knee_joint]
+    motor_joints: [left_knee_motor_joint]
+    auxiliary_joints: [left_knee_loop_rod_joint]
+    equalities: [left_knee_connect]
+
+  - name: right_knee_loop
+    output_joints: [right_knee_joint]
+    motor_joints: [right_knee_motor_joint]
+    auxiliary_joints: [right_knee_loop_rod_joint]
+    equalities: [right_knee_connect]
+
+  - name: waist_roll_pitch_loop
+    output_joints: [waist_roll_joint, waist_pitch_joint]
+    motor_joints: [torso_constraint_R_joint, torso_constraint_L_joint]
+    auxiliary_joints:
+      - right_waist_loop_rod_joint
+      - left_waist_loop_rod_joint
+    equalities: [right_waist_connect, left_waist_connect]
+
+motor_effort_limits_nm:
+  left_hip_pitch_joint: 360.0
+  left_hip_roll_joint: 360.0
+  left_hip_yaw_joint: 360.0
+  left_knee_motor_joint: 360.0
+  left_ankle_roll_joint: 19.0
+  left_ankle_A_joint: 105.6
+  right_hip_pitch_joint: 360.0
+  right_hip_roll_joint: 360.0
+  right_hip_yaw_joint: 360.0
+  right_knee_motor_joint: 360.0
+  right_ankle_roll_joint: 19.0
+  right_ankle_A_joint: 105.6
+  waist_yaw_joint: 120.0
+  torso_constraint_R_joint: 90.0
+  torso_constraint_L_joint: 90.0
+  head_pitch_joint: 50.0
+  head_yaw_joint: 50.0
+  left_shoulder_pitch_joint: 130.0
+  left_shoulder_roll_joint: 60.0
+  left_shoulder_yaw_joint: 60.0
+  left_elbow_joint: 60.0
+  left_wrist_roll_joint: 60.0
+  left_wrist_pitch_joint: 10.0
+  left_wrist_yaw_joint: 10.0
+  right_shoulder_pitch_joint: 130.0
+  right_shoulder_roll_joint: 60.0
+  right_shoulder_yaw_joint: 60.0
+  right_elbow_joint: 60.0
+  right_wrist_roll_joint: 60.0
+  right_wrist_pitch_joint: 10.0
+  right_wrist_yaw_joint: 10.0
+
+control_contract:
+  output_pd: "tau_output = kp * (q_des - q_output) + kd * (qd_des - qd_output) + tau_ff"
+  velocity_relation: "qd_output = J(q) * qd_motor"
+  motor_torque_map: "tau_motor = transpose(J(q)) * tau_output"
+  clip_after_mapping: true
+  gains_source: rl_training/mjlab/src/assets/robots/unitree_h2/h2_official_constants.py
+  action_scale_source: H2_OFFICIAL_31_ACTION_SCALE
+  action_offset: streamed_31d_motion_reference
+

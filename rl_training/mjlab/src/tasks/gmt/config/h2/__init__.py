@@ -1,0 +1,587 @@
+from mjlab.tasks.registry import register_mjlab_task
+from src.tasks.velocity.rl import VelocityOnPolicyRunner
+
+from .env_cfgs import (
+  unitree_h2_gmt_history_tcn_reward_v2_2_env_cfg,
+  unitree_h2_gmt_history_tcn_reward_v2_3_env_cfg,
+  unitree_h2_gmt_history_tcn_reward_v2_3_original_53500_env_cfg,
+  unitree_h2_gmt_history_tcn_reward_v2_3_body_velocity_relaxed_env_cfg,
+  unitree_h2_gmt_history_tcn_reward_v2_3_foot_height_scale_env_cfg,
+  unitree_h2_gmt_history_tcn_reward_v2_3_angvel_tolerance_env_cfg,
+  unitree_h2_gmt_history_tcn_reward_v2_3_vdes_env_cfg,
+  unitree_h2_gmt_history_tcn_official_mujoco_v1_zero_vdes_env_cfg,
+  unitree_h2_gmt_history_tcn_real_obs_v1_official_mujoco_zero_vdes_env_cfg,
+  unitree_h2_gmt_history_tcn_real_obs_v1_reference_vertical_env_cfg,
+  unitree_h2_gmt_mlp_response_latent_v1_env_cfg,
+  unitree_h2_gmt_mlp_response_latent_31_v1_env_cfg,
+  unitree_h2_gmt_real_obs_31_stable_v1_env_cfg,
+  unitree_h2_gmt_real_obs_31_h2_mocap_v1_env_cfg,
+  unitree_h2_gmt_real_obs_31_h2_mocap_matched29_v1_env_cfg,
+  unitree_h2_gmt_real_obs_31_h2_mocap_matched29_sim2real_robust_v1_env_cfg,
+  unitree_h2_gmt_real_obs_31_h2_mocap_matched29_identified_v1_env_cfg,
+  unitree_h2_gmt_real_obs_31_h2_mocap_matched29_identified_full_inertia_v1_env_cfg,
+  unitree_h2_gmt_real_obs_31_h2_mocap_matched29_sonic_serial_v1_env_cfg,
+  unitree_h2_gmt_real_obs_31_h2_mocap_matched29_padded_v1_env_cfg,
+  unitree_h2_gmt_real_obs_31_h2_mocap_loop_245500_finetune_v1_env_cfg,
+  unitree_h2_gmt_real_obs_31_h2_mocap_loop_tcn_finetune_v1_env_cfg,
+  unitree_h2_gmt_real_obs_31_native_recovery_v1_env_cfg,
+  unitree_h2_gmt_real_obs_31_native_recovery_v2_env_cfg,
+  unitree_h2_gmt_real_obs_31_handoff_v1_env_cfg,
+  unitree_h2_gmt_real_obs_31_handoff_curriculum_v2_env_cfg,
+  unitree_h2_gmt_real_obs_31_mimiclite_v1_env_cfg,
+  unitree_h2_gmt_mlp_response_no_latent_v1_env_cfg,
+  unitree_h2_gmt_history_tcn_reward_v2_3_physical_proxy_env_cfg,
+  unitree_h2_gmt_history_tcn_reward_v2_4_env_cfg,
+  unitree_h2_gmt_history_tcn_reward_v2_2_zero_vdes_env_cfg,
+  unitree_h2_gmt_rgmt_reward_v2_2_env_cfg,
+  unitree_h2_gmt_rgmt_clean200_imu_31_h2_mocap_loop_v1_env_cfg,
+  unitree_h2_gmt_matched29_rgmt_clean200_contact_curriculum_v1_env_cfg,
+  unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_v1_env_cfg,
+  unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_v2_env_cfg,
+  unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_residual_v3_env_cfg,
+  unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_fulltarget_v4_env_cfg,
+  unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_fulltarget_linear_v5_env_cfg,
+  unitree_h2_gmt_contact_adapt_fulltarget_linear_v6_recovery_env_cfg,
+  unitree_h2_gmt_contact_adapt_phase0_recovery_v1_env_cfg,
+  unitree_h2_gmt_matched29_fast_recovery_v2_env_cfg,
+  unitree_h2_gmt_contact_adapt_rgmt_clean200_v1_env_cfg,
+)
+from .rl_cfg import (
+  unitree_h2_gmt_history_tcn_reward_v2_2_ppo_runner_cfg,
+  unitree_h2_gmt_history_tcn_reward_v2_3_original_53500_ppo_runner_cfg,
+  unitree_h2_gmt_history_tcn_official_mujoco_v1_zero_vdes_ppo_runner_cfg,
+  unitree_h2_gmt_history_tcn_real_obs_v1_official_mujoco_zero_vdes_ppo_runner_cfg,
+  unitree_h2_gmt_history_tcn_real_obs_v1_reference_vertical_ppo_runner_cfg,
+  unitree_h2_gmt_mlp_response_latent_v1_ppo_runner_cfg,
+  unitree_h2_gmt_mlp_response_latent_31_v1_ppo_runner_cfg,
+  unitree_h2_gmt_real_obs_31_stable_v1_ppo_runner_cfg,
+  unitree_h2_gmt_real_obs_31_h2_mocap_v1_ppo_runner_cfg,
+  unitree_h2_gmt_real_obs_31_h2_mocap_matched29_v1_ppo_runner_cfg,
+  unitree_h2_gmt_real_obs_31_h2_mocap_matched29_sim2real_robust_v1_ppo_runner_cfg,
+  unitree_h2_gmt_real_obs_31_h2_mocap_matched29_identified_v1_ppo_runner_cfg,
+  unitree_h2_gmt_real_obs_31_h2_mocap_matched29_identified_full_inertia_v1_ppo_runner_cfg,
+  unitree_h2_gmt_real_obs_31_h2_mocap_matched29_sonic_serial_v1_ppo_runner_cfg,
+  unitree_h2_gmt_real_obs_31_h2_mocap_matched29_padded_v1_ppo_runner_cfg,
+  unitree_h2_gmt_real_obs_31_h2_mocap_loop_245500_finetune_v1_ppo_runner_cfg,
+  unitree_h2_gmt_real_obs_31_h2_mocap_loop_tcn_finetune_v1_ppo_runner_cfg,
+  unitree_h2_gmt_real_obs_31_native_recovery_v1_ppo_runner_cfg,
+  unitree_h2_gmt_real_obs_31_native_recovery_v2_ppo_runner_cfg,
+  unitree_h2_gmt_mlp_response_no_latent_v1_ppo_runner_cfg,
+  unitree_h2_gmt_history_tcn_reward_v2_2_zero_vdes_ppo_runner_cfg,
+  unitree_h2_gmt_rgmt_reward_v2_2_ppo_runner_cfg,
+  unitree_h2_gmt_rgmt_clean200_imu_31_h2_mocap_loop_v1_ppo_runner_cfg,
+  unitree_h2_gmt_matched29_rgmt_clean200_contact_curriculum_v1_ppo_runner_cfg,
+  unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_v1_ppo_runner_cfg,
+  unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_v2_ppo_runner_cfg,
+  unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_residual_v3_ppo_runner_cfg,
+  unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_fulltarget_v4_ppo_runner_cfg,
+  unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_fulltarget_linear_v5_ppo_runner_cfg,
+  unitree_h2_gmt_contact_adapt_fulltarget_linear_v6_recovery_ppo_runner_cfg,
+  unitree_h2_gmt_contact_adapt_phase0_recovery_v1_ppo_runner_cfg,
+  unitree_h2_gmt_matched29_fast_recovery_v2_ppo_runner_cfg,
+  unitree_h2_gmt_contact_adapt_rgmt_clean200_v1_ppo_runner_cfg,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-ContactAdapt-Fast-RGMT-Clean200-FullTarget-V4",
+  env_cfg=(
+    unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_fulltarget_v4_env_cfg()
+  ),
+  play_env_cfg=(
+    unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_fulltarget_v4_env_cfg(
+      play=True
+    )
+  ),
+  rl_cfg=(
+    unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_fulltarget_v4_ppo_runner_cfg()
+  ),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-ContactAdapt-Fast-RGMT-Clean200-FullTarget-Linear-V5",
+  env_cfg=(
+    unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_fulltarget_linear_v5_env_cfg()
+  ),
+  play_env_cfg=(
+    unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_fulltarget_linear_v5_env_cfg(
+      play=True
+    )
+  ),
+  rl_cfg=(
+    unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_fulltarget_linear_v5_ppo_runner_cfg()
+  ),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-ContactAdapt-FullTarget-Linear-V6-Recovery",
+  env_cfg=unitree_h2_gmt_contact_adapt_fulltarget_linear_v6_recovery_env_cfg(),
+  play_env_cfg=(
+    unitree_h2_gmt_contact_adapt_fulltarget_linear_v6_recovery_env_cfg(
+      play=True
+    )
+  ),
+  rl_cfg=(
+    unitree_h2_gmt_contact_adapt_fulltarget_linear_v6_recovery_ppo_runner_cfg()
+  ),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-ContactAdapt-Phase0-Recovery-V1",
+  env_cfg=unitree_h2_gmt_contact_adapt_phase0_recovery_v1_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_contact_adapt_phase0_recovery_v1_env_cfg(
+    play=True
+  ),
+  rl_cfg=unitree_h2_gmt_contact_adapt_phase0_recovery_v1_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-Matched29-Fast-Recovery-V2",
+  env_cfg=unitree_h2_gmt_matched29_fast_recovery_v2_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_matched29_fast_recovery_v2_env_cfg(play=True),
+  rl_cfg=unitree_h2_gmt_matched29_fast_recovery_v2_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id=(
+    "Unitree-H2-GMT-Matched29-RGMT-Clean200-Contact-Curriculum-V1"
+  ),
+  env_cfg=(
+    unitree_h2_gmt_matched29_rgmt_clean200_contact_curriculum_v1_env_cfg()
+  ),
+  play_env_cfg=(
+    unitree_h2_gmt_matched29_rgmt_clean200_contact_curriculum_v1_env_cfg(
+      play=True
+    )
+  ),
+  rl_cfg=(
+    unitree_h2_gmt_matched29_rgmt_clean200_contact_curriculum_v1_ppo_runner_cfg()
+  ),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-ContactAdapt-Fast-RGMT-Clean200-Residual-V3",
+  env_cfg=(
+    unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_residual_v3_env_cfg()
+  ),
+  play_env_cfg=(
+    unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_residual_v3_env_cfg(
+      play=True
+    )
+  ),
+  rl_cfg=(
+    unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_residual_v3_ppo_runner_cfg()
+  ),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-ContactAdapt-Fast-RGMT-Clean200-V2",
+  env_cfg=unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_v2_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_v2_env_cfg(
+    play=True
+  ),
+  rl_cfg=unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_v2_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-ContactAdapt-Fast-RGMT-Clean200-V1",
+  env_cfg=unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_v1_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_v1_env_cfg(
+    play=True
+  ),
+  rl_cfg=unitree_h2_gmt_contact_adapt_fast_rgmt_clean200_v1_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-ContactAdapt-RGMT-Clean200-V1",
+  env_cfg=unitree_h2_gmt_contact_adapt_rgmt_clean200_v1_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_contact_adapt_rgmt_clean200_v1_env_cfg(
+    play=True
+  ),
+  rl_cfg=unitree_h2_gmt_contact_adapt_rgmt_clean200_v1_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id=(
+    "Unitree-H2-GMT-Real-Obs-31-H2-Mocap-Matched29-Identified-V1"
+  ),
+  env_cfg=(
+    unitree_h2_gmt_real_obs_31_h2_mocap_matched29_identified_v1_env_cfg()
+  ),
+  play_env_cfg=(
+    unitree_h2_gmt_real_obs_31_h2_mocap_matched29_identified_v1_env_cfg(
+      play=True
+    )
+  ),
+  rl_cfg=(
+    unitree_h2_gmt_real_obs_31_h2_mocap_matched29_identified_v1_ppo_runner_cfg()
+  ),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id=(
+    "Unitree-H2-GMT-Real-Obs-31-H2-Mocap-Matched29-Sonic-Serial-V1"
+  ),
+  env_cfg=(
+    unitree_h2_gmt_real_obs_31_h2_mocap_matched29_sonic_serial_v1_env_cfg()
+  ),
+  play_env_cfg=(
+    unitree_h2_gmt_real_obs_31_h2_mocap_matched29_sonic_serial_v1_env_cfg(
+      play=True
+    )
+  ),
+  rl_cfg=(
+    unitree_h2_gmt_real_obs_31_h2_mocap_matched29_sonic_serial_v1_ppo_runner_cfg()
+  ),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id=(
+    "Unitree-H2-GMT-Real-Obs-31-H2-Mocap-Matched29-Identified-Full-Inertia-V1"
+  ),
+  env_cfg=(
+    unitree_h2_gmt_real_obs_31_h2_mocap_matched29_identified_full_inertia_v1_env_cfg()
+  ),
+  play_env_cfg=(
+    unitree_h2_gmt_real_obs_31_h2_mocap_matched29_identified_full_inertia_v1_env_cfg(
+      play=True
+    )
+  ),
+  rl_cfg=(
+    unitree_h2_gmt_real_obs_31_h2_mocap_matched29_identified_full_inertia_v1_ppo_runner_cfg()
+  ),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-Real-Obs-31-H2-Mocap-Matched29-Padded-V1",
+  env_cfg=unitree_h2_gmt_real_obs_31_h2_mocap_matched29_padded_v1_env_cfg(),
+  play_env_cfg=(
+    unitree_h2_gmt_real_obs_31_h2_mocap_matched29_padded_v1_env_cfg(
+      play=True
+    )
+  ),
+  rl_cfg=(
+    unitree_h2_gmt_real_obs_31_h2_mocap_matched29_padded_v1_ppo_runner_cfg()
+  ),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id=(
+    "Unitree-H2-GMT-Real-Obs-31-H2-Mocap-Loop-245500-Finetune-V1"
+  ),
+  env_cfg=(
+    unitree_h2_gmt_real_obs_31_h2_mocap_loop_245500_finetune_v1_env_cfg()
+  ),
+  play_env_cfg=(
+    unitree_h2_gmt_real_obs_31_h2_mocap_loop_245500_finetune_v1_env_cfg(
+      play=True
+    )
+  ),
+  rl_cfg=(
+    unitree_h2_gmt_real_obs_31_h2_mocap_loop_245500_finetune_v1_ppo_runner_cfg()
+  ),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id=(
+    "Unitree-H2-GMT-Real-Obs-31-H2-Mocap-Loop-TCN-Finetune-V1"
+  ),
+  env_cfg=(
+    unitree_h2_gmt_real_obs_31_h2_mocap_loop_tcn_finetune_v1_env_cfg()
+  ),
+  play_env_cfg=(
+    unitree_h2_gmt_real_obs_31_h2_mocap_loop_tcn_finetune_v1_env_cfg(
+      play=True
+    )
+  ),
+  rl_cfg=(
+    unitree_h2_gmt_real_obs_31_h2_mocap_loop_tcn_finetune_v1_ppo_runner_cfg()
+  ),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-RGMT-Clean200-IMU-31-H2-Mocap-Loop-V1",
+  env_cfg=unitree_h2_gmt_rgmt_clean200_imu_31_h2_mocap_loop_v1_env_cfg(),
+  play_env_cfg=(
+    unitree_h2_gmt_rgmt_clean200_imu_31_h2_mocap_loop_v1_env_cfg(play=True)
+  ),
+  rl_cfg=(
+    unitree_h2_gmt_rgmt_clean200_imu_31_h2_mocap_loop_v1_ppo_runner_cfg()
+  ),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-Real-Obs-31-MimicLite-V1",
+  env_cfg=unitree_h2_gmt_real_obs_31_mimiclite_v1_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_real_obs_31_mimiclite_v1_env_cfg(play=True),
+  rl_cfg=unitree_h2_gmt_real_obs_31_stable_v1_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-Real-Obs-31-Handoff-Curriculum-V2",
+  env_cfg=unitree_h2_gmt_real_obs_31_handoff_curriculum_v2_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_real_obs_31_handoff_curriculum_v2_env_cfg(
+    play=True
+  ),
+  rl_cfg=unitree_h2_gmt_real_obs_31_stable_v1_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-Real-Obs-31-Handoff-V1",
+  env_cfg=unitree_h2_gmt_real_obs_31_handoff_v1_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_real_obs_31_handoff_v1_env_cfg(play=True),
+  rl_cfg=unitree_h2_gmt_real_obs_31_stable_v1_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id=(
+    "Unitree-H2-GMT-Real-Obs-31-H2-Mocap-Matched29-Sim2Real-Robust-V1"
+  ),
+  env_cfg=(
+    unitree_h2_gmt_real_obs_31_h2_mocap_matched29_sim2real_robust_v1_env_cfg()
+  ),
+  play_env_cfg=(
+    unitree_h2_gmt_real_obs_31_h2_mocap_matched29_sim2real_robust_v1_env_cfg(
+      play=True
+    )
+  ),
+  rl_cfg=(
+    unitree_h2_gmt_real_obs_31_h2_mocap_matched29_sim2real_robust_v1_ppo_runner_cfg()
+  ),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-Real-Obs-31-H2-Mocap-Matched29-V1",
+  env_cfg=unitree_h2_gmt_real_obs_31_h2_mocap_matched29_v1_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_real_obs_31_h2_mocap_matched29_v1_env_cfg(
+    play=True
+  ),
+  rl_cfg=unitree_h2_gmt_real_obs_31_h2_mocap_matched29_v1_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-Real-Obs-31-Native-Recovery-V1",
+  env_cfg=unitree_h2_gmt_real_obs_31_native_recovery_v1_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_real_obs_31_native_recovery_v1_env_cfg(
+    play=True
+  ),
+  rl_cfg=unitree_h2_gmt_real_obs_31_native_recovery_v1_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-Real-Obs-31-Native-Recovery-V2",
+  env_cfg=unitree_h2_gmt_real_obs_31_native_recovery_v2_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_real_obs_31_native_recovery_v2_env_cfg(
+    play=True
+  ),
+  rl_cfg=unitree_h2_gmt_real_obs_31_native_recovery_v2_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-Real-Obs-31-H2-Mocap-V1",
+  env_cfg=unitree_h2_gmt_real_obs_31_h2_mocap_v1_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_real_obs_31_h2_mocap_v1_env_cfg(play=True),
+  rl_cfg=unitree_h2_gmt_real_obs_31_h2_mocap_v1_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-Real-Obs-31-Stable-V1",
+  env_cfg=unitree_h2_gmt_real_obs_31_stable_v1_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_real_obs_31_stable_v1_env_cfg(play=True),
+  rl_cfg=unitree_h2_gmt_real_obs_31_stable_v1_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-MLP-Response-No-Latent-V1",
+  env_cfg=unitree_h2_gmt_mlp_response_no_latent_v1_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_mlp_response_no_latent_v1_env_cfg(play=True),
+  rl_cfg=unitree_h2_gmt_mlp_response_no_latent_v1_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-MLP-Response-Latent-V1",
+  env_cfg=unitree_h2_gmt_mlp_response_latent_v1_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_mlp_response_latent_v1_env_cfg(play=True),
+  rl_cfg=unitree_h2_gmt_mlp_response_latent_v1_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-MLP-Response-Latent-31-V1",
+  env_cfg=unitree_h2_gmt_mlp_response_latent_31_v1_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_mlp_response_latent_31_v1_env_cfg(play=True),
+  rl_cfg=unitree_h2_gmt_mlp_response_latent_31_v1_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id=(
+    "Unitree-H2-GMT-History-TCN-Real-Obs-V1-Official-Mujoco-Zero-Vdes"
+  ),
+  env_cfg=(
+    unitree_h2_gmt_history_tcn_real_obs_v1_official_mujoco_zero_vdes_env_cfg()
+  ),
+  play_env_cfg=(
+    unitree_h2_gmt_history_tcn_real_obs_v1_official_mujoco_zero_vdes_env_cfg(
+      play=True
+    )
+  ),
+  rl_cfg=(
+    unitree_h2_gmt_history_tcn_real_obs_v1_official_mujoco_zero_vdes_ppo_runner_cfg()
+  ),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id=(
+    "Unitree-H2-GMT-History-TCN-Real-Obs-V1-Reference-Vertical"
+  ),
+  env_cfg=(
+    unitree_h2_gmt_history_tcn_real_obs_v1_reference_vertical_env_cfg()
+  ),
+  play_env_cfg=(
+    unitree_h2_gmt_history_tcn_real_obs_v1_reference_vertical_env_cfg(
+      play=True
+    )
+  ),
+  rl_cfg=(
+    unitree_h2_gmt_history_tcn_real_obs_v1_reference_vertical_ppo_runner_cfg()
+  ),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-History-TCN-Official-Mujoco-V1-Zero-Vdes",
+  env_cfg=unitree_h2_gmt_history_tcn_official_mujoco_v1_zero_vdes_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_history_tcn_official_mujoco_v1_zero_vdes_env_cfg(
+    play=True
+  ),
+  rl_cfg=unitree_h2_gmt_history_tcn_official_mujoco_v1_zero_vdes_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-History-TCN-Reward-V2-3-Original-53500",
+  env_cfg=unitree_h2_gmt_history_tcn_reward_v2_3_original_53500_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_history_tcn_reward_v2_3_original_53500_env_cfg(
+    play=True
+  ),
+  rl_cfg=unitree_h2_gmt_history_tcn_reward_v2_3_original_53500_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-History-TCN-Reward-V2-3-Foot-Height-Scale",
+  env_cfg=unitree_h2_gmt_history_tcn_reward_v2_3_foot_height_scale_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_history_tcn_reward_v2_3_foot_height_scale_env_cfg(play=True),
+  rl_cfg=unitree_h2_gmt_history_tcn_reward_v2_2_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-History-TCN-Reward-V2-3-Body-Velocity-Relaxed",
+  env_cfg=unitree_h2_gmt_history_tcn_reward_v2_3_body_velocity_relaxed_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_history_tcn_reward_v2_3_body_velocity_relaxed_env_cfg(play=True),
+  rl_cfg=unitree_h2_gmt_history_tcn_reward_v2_2_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-History-TCN-Reward-V2-3-AngVel-Tolerance",
+  env_cfg=unitree_h2_gmt_history_tcn_reward_v2_3_angvel_tolerance_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_history_tcn_reward_v2_3_angvel_tolerance_env_cfg(play=True),
+  rl_cfg=unitree_h2_gmt_history_tcn_reward_v2_2_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-History-TCN-Reward-V2-3-Vdes",
+  env_cfg=unitree_h2_gmt_history_tcn_reward_v2_3_vdes_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_history_tcn_reward_v2_3_vdes_env_cfg(play=True),
+  rl_cfg=unitree_h2_gmt_history_tcn_reward_v2_2_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-History-TCN-Reward-V2-2",
+  env_cfg=unitree_h2_gmt_history_tcn_reward_v2_2_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_history_tcn_reward_v2_2_env_cfg(play=True),
+  rl_cfg=unitree_h2_gmt_history_tcn_reward_v2_2_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-History-TCN-Reward-V2-4",
+  env_cfg=unitree_h2_gmt_history_tcn_reward_v2_4_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_history_tcn_reward_v2_4_env_cfg(play=True),
+  rl_cfg=unitree_h2_gmt_history_tcn_reward_v2_2_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-History-TCN-Reward-V2-3",
+  env_cfg=unitree_h2_gmt_history_tcn_reward_v2_3_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_history_tcn_reward_v2_3_env_cfg(play=True),
+  rl_cfg=unitree_h2_gmt_history_tcn_reward_v2_2_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-History-TCN-Reward-V2-3-Physical-Proxy",
+  env_cfg=unitree_h2_gmt_history_tcn_reward_v2_3_physical_proxy_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_history_tcn_reward_v2_3_physical_proxy_env_cfg(
+    play=True
+  ),
+  rl_cfg=unitree_h2_gmt_history_tcn_reward_v2_2_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-History-TCN-Reward-V2-2-Zero-Vdes",
+  env_cfg=unitree_h2_gmt_history_tcn_reward_v2_2_zero_vdes_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_history_tcn_reward_v2_2_zero_vdes_env_cfg(
+    play=True
+  ),
+  rl_cfg=unitree_h2_gmt_history_tcn_reward_v2_2_zero_vdes_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)
+
+register_mjlab_task(
+  task_id="Unitree-H2-GMT-RGMT-Reward-V2-2",
+  env_cfg=unitree_h2_gmt_rgmt_reward_v2_2_env_cfg(),
+  play_env_cfg=unitree_h2_gmt_rgmt_reward_v2_2_env_cfg(play=True),
+  rl_cfg=unitree_h2_gmt_rgmt_reward_v2_2_ppo_runner_cfg(),
+  runner_cls=VelocityOnPolicyRunner,
+)

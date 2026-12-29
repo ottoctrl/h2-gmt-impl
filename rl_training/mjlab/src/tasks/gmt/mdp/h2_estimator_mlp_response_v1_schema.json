@@ -1,0 +1,26 @@
+{
+  "schema_version": "h2_estimator_mlp_response_v1",
+  "input_schema_version": "h2_estimator_v2",
+  "sample_rate_hz": 200.0,
+  "history_length": 100,
+  "input_frame_dim": 222,
+  "output_size": 26,
+  "output_terms": [
+    {"name": "root_linear_velocity_body", "dim": 3, "unit": "m/s"},
+    {"name": "root_linear_velocity_log_sigma", "dim": 3, "unit": "log(m/s)"},
+    {"name": "foot_contact_logits", "dim": 2},
+    {"name": "foot_slip_logits", "dim": 2},
+    {"name": "response_latent", "dim": 16, "range": [-1.0, 1.0]}
+  ],
+  "training_only_response_target": {
+    "source": "future_deployable_sensor_frame_minus_current_frame",
+    "future_offset_200hz_samples": 4,
+    "dim": 67
+  },
+  "tracker_aux_size": 20,
+  "tracker_aux_terms": [
+    {"name": "estimated_root_linear_velocity_body", "dim": 3},
+    {"name": "response_latent", "dim": 16},
+    {"name": "estimator_valid", "dim": 1}
+  ]
+}

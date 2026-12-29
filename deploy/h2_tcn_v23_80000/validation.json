@@ -1,0 +1,43 @@
+{
+  "source_checkpoint": "rl_training/mjlab/logs/rsl_rl/h2_gmt_history_tcn_v1_reward_v2_2/2026-09-10_10-17-20_direct2498_v23_original53500_to100000_retry2_from70000_buffers_seed42/model_80000.pt",
+  "checkpoint_iteration": 80000,
+  "checkpoint_version": "history_tcn_v1_reward_v2_3_original_53500",
+  "onnx_sha256": "f1b2bfbd17db0ecb31d2d51f46441e3def982fbf2255b707f13753b8c236ddae",
+  "onnx_input_shape": [1, 1194],
+  "onnx_output_shape": [1, 29],
+  "pytorch_onnx_random_parity": {
+    "samples": 32,
+    "seed": 42,
+    "max_abs_error": 0.0000247955322265625
+  },
+  "mjlab_standalone_initial_parity": {
+    "observation_max_abs_error": 0.00000286102294921875,
+    "observation_count_above_1e-5": 0,
+    "action_max_abs_error": 0.0000014007091522216797
+  },
+  "normal_walk": {
+    "frames": 194,
+    "python_min_pelvis_z": 0.935443648,
+    "python_final_pelvis_z": 1.000285651,
+    "cpp_min_pelvis_z": 0.935363402,
+    "cpp_final_pelvis_z": 1.000565458
+  },
+  "punchboxing_kick_dynamic": {
+    "source": "Transitions/mazen_c3d/punchboxing_kick_stageii_gmr.pkl",
+    "frames": 375,
+    "mjlab_min_pelvis_z": 0.906972229,
+    "mjlab_final_pelvis_z": 1.003386736,
+    "python_min_pelvis_z": 0.907202381,
+    "python_final_pelvis_z": 1.003125895,
+    "cpp_min_pelvis_z": 0.902821747,
+    "cpp_final_pelvis_z": 1.002971252
+  },
+  "t17_punching_kicking": {
+    "source": "HUMAN4D/Subject2_Aude/INF_PunchingKicking_S2_01_stageii_gmr.pkl",
+    "frames": 956,
+    "python_min_pelvis_z": 0.762145641,
+    "python_final_pelvis_z": 0.898492051,
+    "cpp_min_pelvis_z": 0.769021942,
+    "cpp_final_pelvis_z": 0.896879307
+  }
+}
